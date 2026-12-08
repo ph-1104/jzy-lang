@@ -1,0 +1,20 @@
+__pycache__/
+*.py[cod]
+*.pyo
+
+# 运行期产物
+build/
+apps/tictactoe/data/
+*.tmp
+*.log
+
+# 编辑器
+.vscode/
+.idea/
+.DS_Store
+
+# Agent 工作区数据
+.workbuddy/
+
+# PPT 生成缓存
+.slidep/
