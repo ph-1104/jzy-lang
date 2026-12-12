@@ -1,0 +1,93 @@
+# JZY 极简测试库（被 tests/cases/*.jzy 通过 include 引入）
+# 设计原则：断言成功时保持安静，失败时向 stderr 输出可定位的信息。
+
+let __passed = 0;
+let __failed = 0;
+
+fn __ok() {
+    __passed = __passed + 1;
+}
+
+fn __bad(label, detail) {
+    __failed = __failed + 1;
+    eprint("[失败] " + label + " -> " + detail);
+}
+
+fn expect_eq(actual, expected, label) {
+    if (actual == expected) {
+        __ok();
+    } else {
+        __bad(label, "期望 " + str(expected) + "，实际 " + str(actual));
+    }
+}
+
+fn expect_ne(actual, other, label) {
+    if (actual != other) {
+        __ok();
+    } else {
+        __bad(label, "期望不等于 " + str(other) + "，但相等");
+    }
+}
+
+fn expect_true(cond, label) {
+    if (bool(cond)) {
+        __ok();
+    } else {
+        __bad(label, "期望为真，实际为假");
+    }
+}
+
+fn expect_false(cond, label) {
+    if (bool(cond)) {
+        __bad(label, "期望为假，实际为真");
+    } else {
+        __ok();
+    }
+}
+
+fn expect_nil(value, label) {
+    expect_eq(type_of(value), "nil", label);
+}
+
+fn expect_type(value, want, label) {
+    expect_eq(type_of(value), want, label);
+}
+
+fn expect_close(actual, expected, eps, label) {
+    let diff = actual - expected;
+    if (diff < 0) { diff = -diff; }
+    if (diff <= eps) {
+        __ok();
+    } else {
+        __bad(label, "期望约等于 " + str(expected) + "，实际 " + str(actual));
+    }
+}
+
+fn expect_throws(callback, label) {
+    try {
+        callback();
+        __bad(label, "期望抛出异常，但调用正常返回");
+    } catch e {
+        if (len(str(e)) == 0) {
+            __bad(label, "异常内容为空");
+        } else {
+            __ok();
+        }
+    }
+}
+
+fn expect_contains(text, sub, label) {
+    if (contains(text, sub)) {
+        __ok();
+    } else {
+        __bad(label, "在 " + text + " 中找不到 " + sub);
+    }
+}
+
+fn test_summary() {
+    if (__failed > 0) {
+        fail(str(__failed) + " 个断言失败（共 " + str(__passed + __failed) + " 个）");
+    }
+    say("# 通过断言: " + str(__passed));
+    say("__TEST_OK__");
+}

@@ -1,0 +1,2 @@
+# 负向用例：include 循环引用
+include "cycle_a.jzy";

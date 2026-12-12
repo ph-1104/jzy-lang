@@ -1,0 +1,52 @@
+include "../lib/jzytest.jzy";
+
+expect_eq(abs(-7), 7, "abs 整数");
+expect_eq(abs(7), 7, "abs 正数");
+expect_eq(abs(-2.5), 2.5, "abs 浮点");
+expect_eq(min(3, 5), 3, "min 整数");
+expect_eq(max(3.5, 2.5), 3.5, "max 浮点");
+expect_eq(max("apple", "banana"), "banana", "max 字符串");
+expect_eq(sqrt(16), 4.0, "sqrt 完全平方");
+expect_close(sqrt(2), 1.41421356237, 0.000001, "sqrt 2");
+expect_eq(pow(2, 10), 1024, "pow 整数");
+expect_close(pow(2, 0.5), sqrt(2), 1.0e-12, "pow 与 sqrt 一致");
+expect_eq(floor(3.7), 3, "floor 正数");
+expect_eq(floor(-3.2), -4, "floor 负数向下取整");
+expect_eq(ceil(3.2), 4, "ceil 正数");
+expect_eq(ceil(-3.7), -3, "ceil 负数向上取整");
+expect_type(floor(1.5), "int", "floor 返回整数");
+
+fn sqrt_negative() { return sqrt(-1.0); }
+expect_throws(sqrt_negative, "sqrt 负数报错");
+
+# 用数学函数做实际计算：素数筛选用到的判定
+fn is_prime(n) {
+    if (n < 2) { return false; }
+    let i = 2;
+    while (i * i <= n) {
+        if (n % i == 0) { return false; }
+        i += 1;
+    }
+    return true;
+}
+expect_true(is_prime(97), "97 是素数");
+expect_false(is_prime(91), "91 不是素数");
+
+# 复利计算：1000 元，年利率 5%，10 年
+fn compound(principal, rate, years) {
+    return principal * pow(1 + rate, years);
+}
+expect_close(compound(1000, 0.05, 10), 1628.894626777442, 0.01, "复利计算");
+
+# 三角函数的近似：用级数验证 pi 的估算
+fn nearly_pi() {
+    let sum = 0.0;
+    for (k in 0..10000) {
+        let sign = when (k % 2) { 0 => 1.0, _ => -1.0 };
+        sum += sign / (2 * k + 1);
+    }
+    return sum * 4;
+}
+expect_close(nearly_pi(), 3.1414926535900345, 0.001, "莱布尼茨级数估算 pi");
+
+test_summary();

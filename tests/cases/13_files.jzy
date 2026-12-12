@@ -1,0 +1,37 @@
+include "../lib/jzytest.jzy";
+
+let path = "build/tmp/io_demo.txt";
+let written = write_file(path, "第一行\n第二行\n");
+expect_eq(written, 8, "write_file 返回写入字符数");
+expect_true(file_exists(path), "文件写入后存在");
+
+let text = read_file(path);
+expect_eq(text, "第一行\n第二行\n", "读取文件内容");
+expect_eq(len(split(trim(text), "\n")), 2, "按行切分");
+
+append_file(path, "第三行\n");
+expect_eq(read_file(path), "第一行\n第二行\n第三行\n", "追加内容");
+
+write_file(path, "覆盖");
+expect_eq(read_file(path), "覆盖", "write_file 覆盖原内容");
+
+# 写一个 CSV 再读回来解析
+let csv_path = "build/tmp/scores.csv";
+let rows = ["name,score", "jzy,100", "agent,95"];
+write_file(csv_path, join(rows, "\n"));
+let lines = split(read_file(csv_path), "\n");
+expect_eq(len(lines), 3, "CSV 行数");
+let total = 0;
+for (line in lines[1..len(lines)]) {
+    let parts = split(line, ",");
+    total += int(parts[1]);
+}
+expect_eq(total, 195, "解析 CSV 求和");
+
+fn read_missing() {
+    return read_file("build/tmp/不存在的文件.txt");
+}
+expect_throws(read_missing, "读取不存在的文件报错");
+expect_false(file_exists("build/tmp/不存在的文件.txt"), "file_exists 判断不存在");
+
+test_summary();

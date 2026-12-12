@@ -1,0 +1,81 @@
+include "../lib/jzytest.jzy";
+
+struct Point { x, y }
+struct Rect { origin, w, h }
+
+let p = Point { x: 1, y: 2 };
+expect_eq(p.x, 1, "读取字段 x");
+expect_eq(p.y, 2, "读取字段 y");
+expect_eq(type_of(p), "Point", "结构体类型名");
+
+p.x = 5;
+expect_eq(p.x, 5, "修改字段");
+expect_eq(p, Point { x: 5, y: 2 }, "结构体结构相等");
+expect_ne(p, Point { x: 5, y: 3 }, "字段不同则不等");
+
+# ---------- 嵌套结构体 ----------
+let r = Rect { origin: Point { x: 0, y: 0 }, w: 3, h: 4 };
+expect_eq(r.origin.x, 0, "访问嵌套字段");
+r.origin.x = 7;
+expect_eq(r.origin.x, 7, "修改嵌套字段");
+expect_eq(area(r), 12, "结构体作为函数参数");
+
+fn area(rect) {
+    return rect.w * rect.h;
+}
+
+# ---------- 结构体数组 ----------
+let pts = [Point { x: 1, y: 1 }, Point { x: 2, y: 2 }];
+expect_eq(len(pts), 2, "结构体数组长度");
+expect_eq(pts[1].x, 2, "结构体数组字段访问");
+pts[0].y = 99;
+expect_eq(pts[0], Point { x: 1, y: 99 }, "修改数组中的结构体");
+
+# ---------- 内省 ----------
+expect_eq(fields(p), ["x", "y"], "fields 返回字段名");
+expect_true(has(p, "x"), "has 命中字段");
+expect_false(has(p, "z"), "has 未命中字段");
+expect_eq(join(fields(r), ","), "origin,w,h", "字段顺序与声明一致");
+
+# ---------- 引用语义与 copy ----------
+let p2 = p;
+p2.x = 100;
+expect_eq(p.x, 100, "结构体赋值是引用共享");
+let p3 = copy(p);
+p3.x = -1;
+expect_eq(p.x, 100, "copy 后互不影响");
+
+# ---------- 字段值可以是任意类型 ----------
+struct Bag { items, label, extra }
+let bag = Bag { items: [1, 2], label: "b", extra: nil };
+expect_eq(bag.items, [1, 2], "字段是数组");
+expect_nil(bag.extra, "字段是 nil");
+push(bag.items, 3);
+expect_eq(len(bag.items), 3, "可修改字段内的数组");
+
+# ---------- 错误场景 ----------
+fn bad_field_read() {
+    let q = Point { x: 1, y: 2 };
+    return q.z;
+}
+fn bad_field_write() {
+    let q = Point { x: 1, y: 2 };
+    q.z = 3;
+}
+fn missing_field() {
+    return Point { x: 1 };
+}
+fn extra_field() {
+    return Point { x: 1, y: 2, z: 3 };
+}
+fn not_a_struct() {
+    let n = 1;
+    return n.x;
+}
+expect_throws(bad_field_read, "读取不存在的字段");
+expect_throws(bad_field_write, "写入不存在的字段");
+expect_throws(missing_field, "构造时缺少字段");
+expect_throws(extra_field, "构造时多出字段");
+expect_throws(not_a_struct, "对非结构体取字段");
+
+test_summary();

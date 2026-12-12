@@ -1,0 +1,14 @@
+# 供 14_include.jzy 使用的示例库，演示嵌套 include
+include "demo_inner.jzy";
+
+const LIB_NAME = "demo";
+
+fn lib_greet(who) {
+    return "你好，" + who + "！我叫" + LIB_NAME;
+}
+
+struct Vec2 { x, y }
+
+fn vec2_len(v) {
+    return sqrt(inner_square(v.x) + inner_square(v.y));
+}

@@ -1,0 +1,16 @@
+include "../lib/jzytest.jzy";
+include "../lib/demo_lib.jzy";
+
+expect_eq(LIB_NAME, "demo", "include 引入的常量");
+expect_eq(lib_greet("JZY"), "你好，JZY！我叫demo", "include 引入的函数");
+expect_eq(INNER_VERSION, "0.1", "嵌套 include 的常量");
+expect_eq(inner_square(4), 16, "嵌套 include 的函数");
+
+let v = Vec2 { x: 3, y: 4 };
+expect_eq(vec2_len(v), 5.0, "include 引入的结构体与函数可组合使用");
+
+# include 的内容与主文件共享同一个全局作用域
+lib_greet("x");
+expect_eq(LIB_NAME, "demo", "被包含文件的全局常量仍可访问");
+
+test_summary();

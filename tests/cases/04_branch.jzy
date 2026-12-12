@@ -1,0 +1,63 @@
+include "../lib/jzytest.jzy";
+
+fn classify(n) {
+    if (n > 0) {
+        return "正数";
+    } elif (n < 0) {
+        return "负数";
+    } else {
+        return "零";
+    }
+}
+expect_eq(classify(5), "正数", "if 分支");
+expect_eq(classify(-5), "负数", "elif 分支");
+expect_eq(classify(0), "零", "else 分支");
+
+fn grade(score) {
+    return when (score) {
+        90..=100 => "A",
+        80..90 => "B",
+        70..80 => "C",
+        60..70 => "D",
+        _ => "F"
+    };
+}
+expect_eq(grade(100), "A", "when 包含右端");
+expect_eq(grade(90), "A", "when 边界 90");
+expect_eq(grade(89), "B", "when 落入 80..90");
+expect_eq(grade(0), "F", "when 通配分支");
+
+fn name_of(code) {
+    return when (code) {
+        200 => "OK",
+        404 => "NOT_FOUND",
+        _ => "OTHER"
+    };
+}
+expect_eq(name_of(200), "OK", "when 字面量分支");
+expect_eq(name_of(500), "OTHER", "when 兜底");
+
+let label = when ("b") { "a" => 1, "b" => 2, _ => 3 };
+expect_eq(label, 2, "when 匹配字符串");
+
+fn no_match(n) {
+    return when (n) { 1 => "一", 2 => "二" };
+}
+fn probe_no_match() {
+    no_match(9);
+}
+expect_throws(probe_no_match, "when 无匹配分支时报错");
+
+# 嵌套分支
+fn nested(n) {
+    if (n > 0) {
+        if (n > 100) { return "很大"; }
+        return "正数";
+    }
+    return "非正数";
+}
+expect_eq(nested(200), "很大", "嵌套 if");
+expect_eq(nested(50), "正数", "嵌套 if 内层");
+expect_eq(nested(-1), "非正数", "嵌套 if 外层");
+
+test_summary();

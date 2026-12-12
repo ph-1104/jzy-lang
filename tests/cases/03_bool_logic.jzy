@@ -1,0 +1,52 @@
+include "../lib/jzytest.jzy";
+
+expect_eq(1 < 2, true, "<");
+expect_eq(2 <= 2, true, "<=");
+expect_eq(3 > 4, false, ">");
+expect_eq(4 >= 4, true, ">=");
+expect_eq(1 == 1.0, true, "整数与浮点数值相等");
+expect_eq("abc" == "abc", true, "字符串相等");
+expect_eq("abc" < "abd", true, "字符串字典序比较");
+expect_eq([1, 2] == [1, 2], true, "数组结构相等");
+expect_eq([1, 2] == [2, 1], false, "数组顺序不同则不等");
+
+expect_eq(true and false, false, "and");
+expect_eq(true or false, true, "or");
+expect_eq(not true, false, "not");
+expect_eq(not not true, true, "not 叠加");
+
+# 短路求值：右侧的函数不会被调用
+let calls = 0;
+fn touch() {
+    calls = calls + 1;
+    return true;
+}
+let r1 = false and touch();
+expect_eq(calls, 0, "and 短路");
+let r2 = true or touch();
+expect_eq(calls, 0, "or 短路");
+let r3 = true and touch();
+expect_eq(calls, 1, "and 非短路时会求值");
+
+# and/or 返回操作数本身，便于写默认值
+expect_eq(nil or "默认值", "默认值", "or 返回第一个真值");
+expect_eq("有值" or "默认值", "有值", "or 返回左侧真值");
+expect_eq(0 and 1, 0, "and 返回第一个假值");
+
+# 真值判断
+fn truth(v) { return bool(v); }
+expect_eq(truth(0), false, "0 为假");
+expect_eq(truth(1), true, "非 0 为真");
+expect_eq(truth(""), false, "空字符串为假");
+expect_eq(truth("x"), true, "非空字符串为真");
+expect_eq(truth([]), false, "空数组为假");
+expect_eq(truth([0]), true, "非空数组为真");
+expect_eq(truth(nil), false, "nil 为假");
+expect_eq(truth(false), false, "false 为假");
+expect_eq(truth(true), true, "true 为真");
+
+if (not (1 > 2)) {
+    expect_true(true, "not 与比较组合");
+}
+
+test_summary();

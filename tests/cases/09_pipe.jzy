@@ -1,0 +1,22 @@
+include "../lib/jzytest.jzy";
+
+fn inc(x) { return x + 1; }
+fn dbl(x) { return x * 2; }
+fn add(a, b) { return a + b; }
+
+expect_eq(5 |> inc, 6, "单步管道");
+expect_eq(5 |> inc |> dbl, 12, "链式管道");
+expect_eq(5 |> add(3), 8, "管道把值作为第一个参数");
+expect_eq([5, 3, 1] |> sort |> join("-"), "1-3-5", "管道用于数组处理");
+expect_eq("abc" |> upper |> repeat(2), "ABCABC", "管道用于字符串");
+expect_eq(1 + 2 |> dbl, 6, "管道优先级低于算术");
+expect_eq(10 |> add(dbl(2)), 14, "管道右侧参数可含表达式");
+
+struct Vec { x, y }
+fn len_of(v) { return sqrt(v.x * v.x + v.y * v.y); }
+expect_eq(Vec { x: 3, y: 4 } |> len_of, 5.0, "管道传入结构体");
+
+fn sum_all(a, b, c) { return a + b + c; }
+expect_eq(1 |> sum_all(2, 3), 6, "管道与多参数函数");
+
+test_summary();

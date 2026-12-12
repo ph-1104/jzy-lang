@@ -1,0 +1,77 @@
+include "../lib/jzytest.jzy";
+
+# 深递归
+fn depth(n) {
+    if (n == 0) { return 0; }
+    return 1 + depth(n - 1);
+}
+expect_eq(depth(600), 600, "600 层递归");
+
+# 递归计算
+fn fib(n) {
+    if (n < 2) { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+expect_eq(fib(20), 6765, "fib(20)");
+
+# 大数组
+let big = [];
+for (i in 0..5000) { push(big, i % 97); }
+expect_eq(len(big), 5000, "构造 5000 元素数组");
+expect_eq(sum(big), 238834, "5000 元素求和");
+
+# 字符串累加
+let text = "";
+for (i in 0..2000) { text += "x"; }
+expect_eq(len(text), 2000, "字符串累加 2000 次");
+
+# 素数筛
+fn sieve(limit) {
+    let flags = [];
+    for (i in 0..=limit) { push(flags, true); }
+    flags[0] = false;
+    flags[1] = false;
+    let i = 2;
+    while (i * i <= limit) {
+        if (flags[i]) {
+            let j = i * i;
+            while (j <= limit) {
+                flags[j] = false;
+                j += i;
+            }
+        }
+        i += 1;
+    }
+    let primes = [];
+    for (k in 0..=limit) {
+        if (flags[k]) { push(primes, k); }
+    }
+    return primes;
+}
+let primes = sieve(1000);
+expect_eq(len(primes), 168, "1000 以内素数个数");
+expect_eq(primes[0], 2, "第一个素数");
+expect_eq(primes[len(primes) - 1], 997, "最后一个素数");
+
+# 矩阵乘法（嵌套数组 + 嵌套循环）
+fn mat_mul(a, b) {
+    let n = len(a);
+    let m = len(b[0]);
+    let k = len(b);
+    let out = [];
+    for (i in 0..n) {
+        let row = [];
+        for (j in 0..m) {
+            let acc = 0;
+            for (t in 0..k) { acc += a[i][t] * b[t][j]; }
+            push(row, acc);
+        }
+        push(out, row);
+    }
+    return out;
+}
+let m1 = [[1, 2], [3, 4]];
+let m2 = [[5, 6], [7, 8]];
+expect_eq(mat_mul(m1, m2), [[19, 22], [43, 50]], "2x2 矩阵乘法");
+
+test_summary();

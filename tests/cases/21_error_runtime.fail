@@ -1,0 +1,5 @@
+exit: 1
+stdout_contains: 开始计算
+stderr_contains: 运行时错误
+stderr_contains: 除数为 0
+stderr_contains: 在 divide 中

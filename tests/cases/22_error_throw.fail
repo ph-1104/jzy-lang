@@ -1,0 +1,3 @@
+exit: 1
+stdout_contains: 准备抛出
+stderr_contains: 未捕获的致命错误

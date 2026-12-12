@@ -1,0 +1,36 @@
+include "../lib/jzytest.jzy";
+
+let i = 0;
+let in_range = true;
+while (i < 200) {
+    let r = rand();
+    if (r < 0 or r >= 1) { in_range = false; }
+    i += 1;
+}
+expect_true(in_range, "rand 落在 [0, 1)");
+
+let within = true;
+for (i in 0..200) {
+    let v = rand_int(1, 6);
+    if (v < 1 or v > 6) { within = false; }
+}
+expect_true(within, "rand_int 落在闭区间内");
+
+expect_eq(rand_int(5, 5), 5, "区间退化时返回唯一下界");
+
+let counts = [0, 0, 0, 0, 0, 0];
+for (i in 0..600) {
+    let v = rand_int(1, 6);
+    counts[v - 1] += 1;
+}
+expect_eq(sum(counts), 600, "600 次投掷总数");
+let all_seen = true;
+for (c in counts) {
+    if (c == 0) { all_seen = false; }
+}
+expect_true(all_seen, "每个面至少出现一次");
+
+fn bad_range() { return rand_int(6, 1); }
+expect_throws(bad_range, "rand_int 上界小于下界时报错");
+
+test_summary();

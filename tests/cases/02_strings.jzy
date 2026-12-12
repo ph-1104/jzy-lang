@@ -1,0 +1,46 @@
+include "../lib/jzytest.jzy";
+
+let s = "Hello,JZY,World";
+
+expect_eq(upper("abc"), "ABC", "upper");
+expect_eq(lower("ABC"), "abc", "lower");
+expect_eq(trim("  pad  "), "pad", "trim");
+expect_eq(split(s, ","), ["Hello", "JZY", "World"], "split");
+expect_eq(split("abc", ""), ["a", "b", "c"], "split 空分隔符按字符切分");
+expect_eq(join(["a", "b", "c"], "-"), "a-b-c", "join");
+expect_eq(join([1, 2, 3], ","), "1,2,3", "join 自动转字符串");
+expect_eq(substr("abcdef", 2), "cdef", "substr 双参数");
+expect_eq(substr("abcdef", 1, 3), "bcd", "substr 三参数");
+expect_eq(find("hello", "ll"), 2, "find 命中");
+expect_eq(find("hello", "zz"), -1, "find 未命中");
+expect_contains("hello world", "lo wo", "contains");
+expect_eq(replace("a-b-c", "-", "+"), "a+b+c", "replace");
+expect_eq(repeat("ab", 3), "ababab", "repeat");
+expect_eq(repeat("x", 0), "", "repeat 0 次");
+expect_eq(ord("A"), 65, "ord");
+expect_eq(chr(97), "a", "chr");
+expect_true(starts_with("jzy-lang", "jzy"), "starts_with");
+expect_true(ends_with("main.jzy", ".jzy"), "ends_with");
+expect_eq(index_of("abcdef", "cd"), 2, "index_of 字符串");
+expect_eq(s[0], "H", "字符串下标");
+expect_eq(s[-1], "d", "字符串负下标");
+expect_eq(s[0..5], "Hello", "字符串区间切片（不含右端）");
+expect_eq(s[0..=4], "Hello", "字符串区间切片（包含右端）");
+expect_eq(slice(s, 6, 9), "JZY", "slice");
+expect_eq(len(s), 15, "字符串长度");
+
+let chars = [];
+for (c in "abc") {
+    push(chars, upper(c));
+}
+expect_eq(chars, ["A", "B", "C"], "for 遍历字符串");
+
+let acc = "";
+for (c in "hello") {
+    acc = c + acc;
+}
+expect_eq(acc, "olleh", "字符串反转");
+expect_eq("中文长度", "中文长度", "中文字符串比较");
+expect_eq(len("中文"), 2, "中文长度按字符计");
+
+test_summary();

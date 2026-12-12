@@ -1,0 +1,54 @@
+include "../lib/jzytest.jzy";
+
+# ---------- 字面量与算术 ----------
+expect_eq(42, 42, "整数字面量");
+expect_eq(3.5, 3.5, "浮点字面量");
+expect_eq(1 + 2 * 3, 7, "乘号优先级高于加号");
+expect_eq((1 + 2) * 3, 9, "圆括号改变优先级");
+expect_eq(7 // 2, 3, "整除");
+expect_eq(-7 // 2, -4, "整除向下取整");
+expect_eq(7 % 2, 1, "取余");
+expect_eq(-7 % 2, 1, "取余结果符号跟随除数");
+expect_eq(2 / 4, 0.5, "真除法返回浮点");
+expect_eq(2 * 3.5, 7.0, "整数与浮点混合运算");
+expect_eq(2 + 3 * 4 - 6 / 2, 11, "混合优先级");
+expect_type(2 / 1, "float", "除法结果是 float");
+expect_type(4 // 2, "int", "整除结果是 int");
+expect_eq(0 - 5, -5, "一元负号");
+expect_eq(abs(-3), 3, "abs");
+expect_true(0.1 + 0.2 > 0.3, "浮点数存在精度误差");
+
+# ---------- 字符串 ----------
+expect_eq("a" + "b", "ab", "字符串拼接");
+expect_eq(len("abc"), 3, "len 作用于字符串");
+expect_eq("tab:/tnl:/n", "tab:/tnl:/n", "转义字符");
+expect_eq("引号:\"", "引号:\"", "转义双引号");
+let name = "JZY";
+expect_eq("hello #{name}", "hello JZY", "字符串插值");
+expect_eq("1 + 1 = #{1 + 1}", "1 + 1 = 2", "插值中可写表达式");
+expect_eq("嵌套 #{"内层 #{1 + 1}"}", "嵌套 内层 2", "插值可嵌套");
+
+# ---------- 变量与常量 ----------
+let x = 10;
+x = x + 1;
+expect_eq(x, 11, "变量可重新赋值");
+x += 4;
+expect_eq(x, 15, "+= 复合赋值");
+x -= 5;
+expect_eq(x, 10, "-= 复合赋值");
+x *= 3;
+expect_eq(x, 30, "*= 复合赋值");
+x /= 4;
+expect_eq(x, 7.5, "/= 复合赋值");
+const LIMIT = 99;
+expect_eq(LIMIT, 99, "const 常量");
+let t = type_of(x);
+expect_eq(t, "float", "复合赋值后类型变化");
+
+# ---------- 注释 ----------
+# 这是行注释
+/* 这是
+   跨行块注释 */
+expect_eq(1, 1, "注释被正确跳过");
+
+test_summary();

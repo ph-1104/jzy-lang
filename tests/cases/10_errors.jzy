@@ -1,0 +1,101 @@
+include "../lib/jzytest.jzy";
+
+# ---------- throw / catch ----------
+try {
+    throw "自定义错误";
+} catch e {
+    expect_eq(e, "自定义错误", "catch 接住字符串");
+}
+
+try {
+    throw 42;
+} catch e {
+    expect_eq(e, 42, "可以抛出任意值");
+}
+
+struct MyError { code, msg }
+try {
+    throw MyError { code: 404, msg: "找不到" };
+} catch e {
+    expect_eq(e.code, 404, "catch 接住结构体");
+}
+
+# ---------- 运行时错误也可被捕获 ----------
+try {
+    let x = 1 / 0;
+} catch e {
+    expect_contains(str(e), "除数为 0", "捕获除零错误");
+}
+try {
+    let a = [1];
+    let v = a[5];
+} catch e {
+    expect_contains(str(e), "下标越界", "捕获越界错误");
+}
+try {
+    let n = int("不是数字");
+} catch e {
+    expect_contains(str(e), "无法把字符串", "捕获转换错误");
+}
+
+# ---------- 无异常时 catch 不执行 ----------
+let flag = false;
+try {
+    flag = true;
+} catch e {
+    flag = false;
+}
+expect_true(flag, "无异常时 catch 不执行");
+
+# ---------- 嵌套与重新抛出 ----------
+let trace = [];
+fn risky() { throw "内层错误"; }
+try {
+    try {
+        risky();
+    } catch inner {
+        push(trace, "捕获:" + inner);
+        throw "外层:" + inner;
+    }
+} catch outer {
+    push(trace, "捕获:" + outer);
+}
+expect_eq(trace, ["捕获:内层错误", "捕获:外层:内层错误"], "嵌套捕获与重新抛出");
+
+# ---------- try 中的 return ----------
+fn guarded(x) {
+    try {
+        if (x < 0) { throw "负数"; }
+        return "正数";
+    } catch e {
+        return "被拦截:" + e;
+    }
+}
+expect_eq(guarded(5), "正数", "try 中正常返回");
+expect_eq(guarded(-5), "被拦截:负数", "catch 中返回");
+
+# ---------- try 中的 break / continue ----------
+let hits = [];
+for (n in 0..5) {
+    try {
+        if (n == 2) { continue; }
+        if (n == 4) { break; }
+        push(hits, n);
+    } catch e {
+        push(hits, -1);
+    }
+}
+expect_eq(hits, [0, 1, 3], "try 内的 continue 与 break 正常工作");
+
+# ---------- 循环中累计捕获 ----------
+let errors = 0;
+for (n in [1, 0, 2]) {
+    try {
+        let v = 10 / n;
+    } catch e {
+        errors += 1;
+    }
+}
+expect_eq(errors, 1, "循环中逐个捕获异常");
+
+test_summary();

@@ -1,0 +1,41 @@
+include "../lib/jzytest.jzy";
+
+expect_eq(type_of(1), "int", "int");
+expect_eq(type_of(1.0), "float", "float");
+expect_eq(type_of("s"), "str", "str");
+expect_eq(type_of(true), "bool", "bool");
+expect_eq(type_of(nil), "nil", "nil");
+expect_eq(type_of([]), "arr", "arr");
+expect_eq(type_of(len), "builtin", "内置函数类型");
+expect_eq(type_of(0..3), "range", "range");
+
+struct Node { value }
+expect_eq(type_of(Node { value: 1 }), "Node", "结构体类型名即类型");
+
+expect_eq(str(123), "123", "str(int)");
+expect_eq(str(1.5), "1.5", "str(float)");
+expect_eq(str(true), "true", "str(bool)");
+expect_eq(str(nil), "nil", "str(nil)");
+expect_eq(str([1, "a"]), "[1, \"a\"]", "str(arr) 带引号");
+
+expect_eq(int("42"), 42, "int 解析字符串");
+expect_eq(int("  -7  "), -7, "int 容忍空白");
+expect_eq(int(3.9), 3, "int 截断浮点");
+expect_eq(int(true), 1, "int(bool)");
+expect_eq(float("2.5"), 2.5, "float 解析字符串");
+expect_eq(float(3), 3.0, "float(int)");
+expect_eq(int(float("1e3")), 1000, "科学计数法需先转 float") ;
+expect_eq(bool(0), false, "bool(0)");
+expect_eq(bool("x"), true, "bool 非空字符串");
+
+fn bad_int() { return int("abc"); }
+fn bad_float() { return float("x"); }
+expect_throws(bad_int, "int 解析失败报错");
+expect_throws(bad_float, "float 解析失败报错");
+
+# 数值比较跨类型
+expect_true(1 == 1.0, "int 与 float 数值相等");
+expect_true(1 < 1.5, "跨类型比较大小");
+expect_false(1 == true, "整数与布尔不相等");
+
+test_summary();

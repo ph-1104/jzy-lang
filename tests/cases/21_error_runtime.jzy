@@ -1,0 +1,7 @@
+# 负向用例：未捕获的运行时错误
+fn divide(a, b) {
+    return a / b;
+}
+say("开始计算");
+say(divide(1, 0));
+say("不会执行到这里");

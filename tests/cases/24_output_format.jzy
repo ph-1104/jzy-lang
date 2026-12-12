@@ -1,0 +1,23 @@
+include "../lib/jzytest.jzy";
+
+# 精确输出格式用例：配合 24_output_format.expected 做逐字节比对
+struct P { x, y }
+
+say(1);
+say(1.0);
+say(1.5);
+say(-0.25);
+say(1 / 3);
+say(10 / 2);
+say("文本 带空格");
+say(true, false, nil);
+say([1, "a", [2], nil]);
+say(P { x: 1, y: "s" });
+say();
+say("a", "b", "c");
+say(str(nil), str(1.5), str([true]));
+say(len("abc"), len([1, 2]), len(0..=3));
+say(0..3, 0..=3);
+say("x" + repeat("-", 3) + "y");
+
+test_summary();

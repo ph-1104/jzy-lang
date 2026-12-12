@@ -1,0 +1,6 @@
+# 被 demo_lib.jzy 引用的内层库
+const INNER_VERSION = "0.1";
+
+fn inner_square(x) {
+    return x * x;
+}

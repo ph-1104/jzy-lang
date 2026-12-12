@@ -1,0 +1,96 @@
+include "../lib/jzytest.jzy";
+
+# ---------- while ----------
+let i = 0;
+let sum = 0;
+while (i < 5) {
+    i += 1;
+    sum += i;
+}
+expect_eq(sum, 15, "while 累加");
+expect_eq(i, 5, "while 结束后循环变量");
+
+let never = 0;
+while (false) { never += 1; }
+expect_eq(never, 0, "while 条件一开始就为假");
+
+# ---------- for 区间 ----------
+let exclusive = [];
+for (n in 0..4) { push(exclusive, n); }
+expect_eq(exclusive, [0, 1, 2, 3], "0..4 不含右端");
+
+let inclusive = [];
+for (n in 0..=4) { push(inclusive, n); }
+expect_eq(inclusive, [0, 1, 2, 3, 4], "0..=4 含右端");
+
+let empty = 0;
+for (n in 0..0) { empty += 1; }
+expect_eq(empty, 0, "空区间不迭代");
+
+# ---------- for 数组 / 字符串 ----------
+let total = 0;
+for (v in [10, 20, 30]) { total += v; }
+expect_eq(total, 60, "for 遍历数组");
+
+let letters = "";
+for (c in "jzy") { letters += upper(c); }
+expect_eq(letters, "JZY", "for 遍历字符串");
+
+# ---------- break / continue ----------
+let odds = [];
+for (n in 0..10) {
+    if (n % 2 == 0) { continue; }
+    push(odds, n);
+}
+expect_eq(odds, [1, 3, 5, 7, 9], "continue 跳过本次迭代");
+
+let first_big = -1;
+for (n in 0..100) {
+    if (n * n > 50) {
+        first_big = n;
+        break;
+    }
+}
+expect_eq(first_big, 8, "break 提前退出");
+
+# ---------- 嵌套循环 ----------
+let pairs = 0;
+for (a in 0..3) {
+    for (b in 0..3) {
+        pairs += 1;
+    }
+}
+expect_eq(pairs, 9, "嵌套循环次数");
+
+let grid = [];
+for (r in 0..2) {
+    let row = [];
+    for (c in 0..3) { push(row, r * 3 + c); }
+    push(grid, row);
+}
+expect_eq(grid, [[0, 1, 2], [3, 4, 5]], "嵌套循环构造二维数组");
+
+# ---------- loop 表达式 ----------
+let n = 0;
+let value = loop {
+    n += 1;
+    if (n % 2 == 0) { continue; }
+    if (n >= 7) { break n * 10; }
+};
+expect_eq(value, 70, "loop 通过 break 带出值");
+
+let steps = 0;
+let inf = loop {
+    steps += 1;
+    if (steps == 3) { break "done"; }
+};
+expect_eq(inf, "done", "loop 返回字符串");
+
+# ---------- 循环变量作用域 ----------
+fn probe_scope() {
+    for (v in 0..1) { }
+    return v;
+}
+expect_throws(probe_scope, "循环变量在循环结束后不可见");
+
+test_summary();

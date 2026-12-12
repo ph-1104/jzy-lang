@@ -1,0 +1,16 @@
+include "../lib/jzytest.jzy";
+
+# 输入输出：需要配合 12_io.stdin 使用
+let name = ask("请输入名字: ");
+say("你好, " + name);
+
+let a = int(ask("第一个数: "));
+let b = int(ask("第二个数: "));
+say("两数之和: " + str(a + b));
+
+let eof = ask("");
+expect_nil(eof, "输入结束后 ask 返回 nil");
+
+say("输入测试结束");
+
+test_summary();

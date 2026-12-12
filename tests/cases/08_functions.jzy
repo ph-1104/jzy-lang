@@ -1,0 +1,122 @@
+include "../lib/jzytest.jzy";
+
+fn add(a, b) { return a + b; }
+expect_eq(add(1, 2), 3, "函数调用");
+
+fn nothing() { }
+expect_nil(nothing(), "无 return 的函数返回 nil");
+
+fn early(n) {
+    if (n > 0) { return "正"; }
+    return "非正";
+}
+expect_eq(early(1), "正", "提前返回");
+expect_eq(early(0), "非正", "末尾返回");
+
+# ---------- 递归 ----------
+fn fact(n) {
+    if (n <= 1) { return 1; }
+    return n * fact(n - 1);
+}
+expect_eq(fact(5), 120, "递归阶乘");
+
+fn fib(n) {
+    if (n < 2) { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+expect_eq(fib(15), 610, "递归斐波那契");
+
+# ---------- 顶层函数提升：可以先调用后定义 ----------
+expect_eq(defined_later(2), 4, "顶层函数提升");
+
+fn defined_later(x) { return x * 2; }
+
+# ---------- 互递归 ----------
+fn is_even(n) {
+    if (n == 0) { return true; }
+    return is_odd(n - 1);
+}
+fn is_odd(n) {
+    if (n == 0) { return false; }
+    return is_even(n - 1);
+}
+expect_true(is_even(10), "互递归 is_even");
+expect_true(is_odd(7), "互递归 is_odd");
+
+# ---------- 函数是一等值 ----------
+let f = add;
+expect_eq(f(2, 3), 5, "函数可赋值给变量");
+expect_eq(type_of(f), "fn", "函数类型");
+
+fn apply(g, x) { return g(x); }
+fn double(x) { return x * 2; }
+expect_eq(apply(double, 21), 42, "函数作为参数");
+
+fn pick(name) {
+    if (name == "double") { return double; }
+    return add;
+}
+expect_eq(pick("double")(4), 8, "函数作为返回值");
+
+# ---------- 闭包 ----------
+fn make_adder(n) {
+    fn add_n(x) { return x + n; }
+    return add_n;
+}
+let add5 = make_adder(5);
+let add9 = make_adder(9);
+expect_eq(add5(1), 6, "闭包捕获外层变量");
+expect_eq(add9(1), 10, "不同闭包互不干扰");
+
+fn make_counter() {
+    let count = 0;
+    fn step() {
+        count += 1;
+        return count;
+    }
+    return step;
+}
+let counter = make_counter();
+expect_eq(counter(), 1, "计数器第一次");
+expect_eq(counter(), 2, "闭包状态保持");
+
+# ---------- 参数传递 ----------
+fn mutate_arr(arr) { push(arr, 9); }
+let data = [1];
+mutate_arr(data);
+expect_eq(data, [1, 9], "数组参数是引用");
+
+fn reassign(x) { x = 100; }
+let num = 1;
+reassign(num);
+expect_eq(num, 1, "数值参数是值传递");
+
+# ---------- 类型标注 ----------
+fn typed(a: int, b: int) -> int { return a + b; }
+expect_eq(typed(3, 4), 7, "类型标注正确时通过");
+
+fn typed_bad() { return typed("a", "b"); }
+expect_throws(typed_bad, "参数类型不匹配时报错");
+
+fn ret_bad() -> int { return "字符串"; }
+expect_throws(ret_bad, "返回值类型不匹配时报错");
+
+fn float_ok() -> float { return 1; }
+expect_eq(float_ok(), 1.0, "float 标注接受整数");
+
+# ---------- 错误场景 ----------
+fn arity_bad() { return add(1); }
+expect_throws(arity_bad, "参数个数不匹配");
+
+fn call_number() {
+    let n = 1;
+    n();
+}
+expect_throws(call_number, "调用非函数");
+
+# ---------- 函数重定义（后定义覆盖前定义） ----------
+fn override_me() { return "旧"; }
+fn override_me() { return "新"; }
+expect_eq(override_me(), "新", "后定义覆盖前定义");
+
+test_summary();
