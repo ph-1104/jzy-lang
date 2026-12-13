@@ -1,0 +1,15 @@
+# 递归：朴素斐波那契
+fn fib(n) {
+    if (n < 2) { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+
+let n = 25;
+if (len(argv()) > 0) { n = int(argv()[0]); }
+
+let t0 = time_ms();
+let result = fib(n);
+let t1 = time_ms();
+
+say("CHECKSUM=" + str(result));
+say("TIME_MS=" + str(t1 - t0));

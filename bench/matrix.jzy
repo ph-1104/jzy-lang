@@ -1,0 +1,33 @@
+# 矩阵乘法：60x60
+let n = 60;
+if (len(argv()) > 0) { n = int(argv()[0]); }
+
+let t0 = time_ms();
+let a = [];
+let b = [];
+for (i in 0..n) {
+    let ra = [];
+    let rb = [];
+    for (j in 0..n) {
+        push(ra, (i + j) % 13);
+        push(rb, (i * j) % 11);
+    }
+    push(a, ra);
+    push(b, rb);
+}
+let c = [];
+for (i in 0..n) {
+    let row = [];
+    for (j in 0..n) {
+        let acc = 0;
+        for (k in 0..n) { acc = acc + a[i][k] * b[k][j]; }
+        push(row, acc);
+    }
+    push(c, row);
+}
+let diag = 0;
+for (i in 0..n) { diag = diag + c[i][i]; }
+let t1 = time_ms();
+
+say("CHECKSUM=" + str(diag));
+say("TIME_MS=" + str(t1 - t0));

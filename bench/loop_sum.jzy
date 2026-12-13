@@ -1,0 +1,15 @@
+# 循环累加与整除取模
+let n = 1000000;
+if (len(argv()) > 0) { n = int(argv()[0]); }
+
+let t0 = time_ms();
+let i = 0;
+let total = 0;
+while (i < n) {
+    total = total + i % 7;
+    i = i + 1;
+}
+let t1 = time_ms();
+
+say("CHECKSUM=" + str(total));
+say("TIME_MS=" + str(t1 - t0));

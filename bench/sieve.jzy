@@ -1,0 +1,28 @@
+# 埃拉托斯特尼筛法
+let limit = 100000;
+if (len(argv()) > 0) { limit = int(argv()[0]); }
+
+let t0 = time_ms();
+let flags = [];
+for (i in 0..=limit) { push(flags, true); }
+flags[0] = false;
+flags[1] = false;
+let p = 2;
+while (p * p <= limit) {
+    if (flags[p]) {
+        let j = p * p;
+        while (j <= limit) {
+            flags[j] = false;
+            j = j + p;
+        }
+    }
+    p = p + 1;
+}
+let count = 0;
+for (k in 0..=limit) {
+    if (flags[k]) { count = count + 1; }
+}
+let t1 = time_ms();
+
+say("CHECKSUM=" + str(count));
+say("TIME_MS=" + str(t1 - t0));

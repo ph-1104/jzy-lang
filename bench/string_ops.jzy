@@ -1,0 +1,20 @@
+# 字符串拼接、切分、替换、查找
+let rounds = 5000;
+if (len(argv()) > 0) { rounds = int(argv()[0]); }
+
+let t0 = time_ms();
+let text = "";
+let i = 0;
+while (i < rounds) {
+    text = text + "jzy";
+    text = text + str(i % 10);
+    i = i + 1;
+}
+let parts = split(text, "j");
+let joined = join(parts, "-");
+let replaced = replace(joined, "-", "");
+let pos = find(replaced, "z9");
+let t1 = time_ms();
+
+say("CHECKSUM=" + str(len(text) + len(parts) + len(replaced) + pos));
+say("TIME_MS=" + str(t1 - t0));

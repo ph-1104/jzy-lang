@@ -1,0 +1,23 @@
+# 结构体创建、字段读写、结构体数组
+struct Particle { x, y, vx, vy }
+
+let n = 50000;
+if (len(argv()) > 0) { n = int(argv()[0]); }
+
+let t0 = time_ms();
+let list = [];
+let i = 0;
+while (i < n) {
+    push(list, Particle { x: i % 100, y: i % 71, vx: 1, vy: 2 });
+    i = i + 1;
+}
+let energy = 0;
+for (p in list) {
+    p.x = p.x + p.vx;
+    p.y = p.y + p.vy;
+    energy = energy + p.x + p.y;
+}
+let t1 = time_ms();
+
+say("CHECKSUM=" + str(energy + len(list)));
+say("TIME_MS=" + str(t1 - t0));
