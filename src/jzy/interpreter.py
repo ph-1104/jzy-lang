@@ -162,7 +162,13 @@ def _eval_interp_part(self, part, env):
 
 @_expr(A.Ident)
 def _ident(self, node, env):
-    return env.lookup(node.name, node.line, self)
+    name = node.name
+    while env is not None:
+        values = env.vars
+        if name in values:
+            return values[name]
+        env = env.parent
+    self.rt_error(f"未定义的变量 '{name}'", node.line)
 
 
 @_expr(A.ArrayLit)
@@ -229,7 +235,7 @@ def _call(self, node, env):
 def _unary(self, node, env):
     value = self.eval(node.operand, env)
     if node.op == "not":
-        return not truthy(value)
+        return not value
     if not is_num(value):
         self.rt_error(f"一元 '-' 只能用于数字，实际是 {type_name(value)}", node.line)
     return -value
@@ -245,8 +251,36 @@ def _binary(self, node, env):
     if op == "or":
         left = ev(node.left, env)
         return left if left else ev(node.right, env)
-    left = self.eval(node.left, env)
-    right = self.eval(node.right, env)
+    left = ev(node.left, env)
+    right = ev(node.right, env)
+    # 整数运算快路径：避免通用类型分派的开销
+    if type(left) is int and type(right) is int:
+        if op == "+":
+            return left + right
+        if op == "-":
+            return left - right
+        if op == "*":
+            return left * right
+        if op == "<":
+            return left < right
+        if op == "<=":
+            return left <= right
+        if op == ">":
+            return left > right
+        if op == ">=":
+            return left >= right
+        if op == "==":
+            return left == right
+        if op == "!=":
+            return left != right
+        if right == 0:
+            self.rt_error("除数为 0", node.line)
+        if op == "//":
+            return left // right
+        if op == "%":
+            return left % right
+        if op == "/":
+            return left / right
     return binary_op(self, op, left, right, node.line)
 
 
@@ -354,7 +388,11 @@ def _stmt(cls):
 @_stmt(A.LetStmt)
 def _let(self, stmt, env):
     value = self.eval(stmt.expr, env)
-    env.define(stmt.name, value, stmt.const)
+    env.vars[stmt.name] = value
+    if stmt.const:
+        env.consts.add(stmt.name)
+    else:
+        env.consts.discard(stmt.name)
 
 
 @_stmt(A.AssignStmt)
@@ -365,7 +403,17 @@ def _assign(self, stmt, env):
         current = self.eval(target, env)
         value = binary_op(self, stmt.op[0], current, value, stmt.line)
     if isinstance(target, A.Ident):
-        env.assign(target.name, value, stmt.line, self)
+        name = target.name
+        scope = env
+        while scope is not None:
+            values = scope.vars
+            if name in values:
+                if name in scope.consts:
+                    self.rt_error(f"'{name}' 是常量，不能重新赋值", stmt.line)
+                values[name] = value
+                return
+            scope = scope.parent
+        self.rt_error(f"未定义的变量 '{name}'，请先用 let 声明", stmt.line)
     elif isinstance(target, A.IndexExpr):
         obj = self.eval(target.obj, env)
         idx = self.eval(target.index, env)
@@ -395,7 +443,7 @@ def _expr_stmt(self, stmt, env):
 @_stmt(A.IfStmt)
 def _if(self, stmt, env):
     for cond, body in stmt.branches:
-        if truthy(self.eval(cond, env)):
+        if self.eval(cond, env):
             self.exec_block(body, env)
             return
     if stmt.else_body is not None:
@@ -406,7 +454,8 @@ def _if(self, stmt, env):
 def _while(self, stmt, env):
     body_env = Env(env)
     cond = stmt.cond
-    while truthy(self.eval(cond, env)):
+    evaluate = self.eval
+    while evaluate(cond, env):
         try:
             self.exec_stmts(stmt.body, body_env)
         except ContinueSignal:
