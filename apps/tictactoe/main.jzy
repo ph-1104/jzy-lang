@@ -1,0 +1,386 @@
+# JZY 井字棋（Tic-Tac-Toe）
+# 由编程 Agent 使用 JZY 语言开发；运行方式：python jzy.py run apps/tictactoe/main.jzy
+
+struct Stats { wins, losses, draws }
+struct Outcome { over, winner }
+
+const EMPTY = ".";
+const HUMAN = "X";
+const MACHINE = "O";
+const SCORE_FILE = "apps/tictactoe/data/scores.txt";
+
+# ---------------- 棋盘 ----------------
+
+fn new_board() {
+    let board = [];
+    for (i in 0..9) { push(board, EMPTY); }
+    return board;
+}
+
+fn mark_at(board, index) {
+    if (board[index] == EMPTY) { return str(index + 1); }
+    return board[index];
+}
+
+fn render(board) {
+    say("");
+    say("    " + mark_at(board, 0) + " | " + mark_at(board, 1) + " | " + mark_at(board, 2));
+    say("   ---+---+---");
+    say("    " + mark_at(board, 3) + " | " + mark_at(board, 4) + " | " + mark_at(board, 5));
+    say("   ---+---+---");
+    say("    " + mark_at(board, 6) + " | " + mark_at(board, 7) + " | " + mark_at(board, 8));
+    say("");
+}
+
+const LINES = [
+    [0, 1, 2], [3, 4, 5], [6, 7, 8],
+    [0, 3, 6], [1, 4, 7], [2, 5, 8],
+    [0, 4, 8], [2, 4, 6]
+];
+
+fn judge(board) {
+    for (line in LINES) {
+        let first = board[line[0]];
+        if (first != EMPTY and first == board[line[1]] and first == board[line[2]]) {
+            return Outcome { over: true, winner: first };
+        }
+    }
+    for (cell in board) {
+        if (cell == EMPTY) { return Outcome { over: false, winner: "" }; }
+    }
+    return Outcome { over: true, winner: "draw" };
+}
+
+fn available_moves(board) {
+    let moves = [];
+    for (i in 0..9) {
+        if (board[i] == EMPTY) { push(moves, i); }
+    }
+    return moves;
+}
+
+fn other_mark(mark) {
+    if (mark == HUMAN) { return MACHINE; }
+    return HUMAN;
+}
+
+# ---------------- 极小化极大搜索 ----------------
+
+fn evaluate(board, me, depth) {
+    let result = judge(board);
+    if (result.winner == me) { return 10 - depth; }
+    if (result.winner == "draw") { return 0; }
+    if (result.over) { return depth - 10; }
+    return 0;
+}
+
+fn minimax(board, me, depth, maximizing, alpha, beta) {
+    let result = judge(board);
+    if (result.over) { return evaluate(board, me, depth); }
+
+    let rival = other_mark(me);
+    let moves = available_moves(board);
+
+    if (maximizing) {
+        let best = -1000;
+        for (m in moves) {
+            board[m] = me;
+            let value = minimax(board, me, depth + 1, false, alpha, beta);
+            board[m] = EMPTY;
+            if (value > best) { best = value; }
+            if (best > alpha) { alpha = best; }
+            if (beta <= alpha) { break; }
+        }
+        return best;
+    }
+
+    let worst = 1000;
+    for (m in moves) {
+        board[m] = rival;
+        let value = minimax(board, me, depth + 1, true, alpha, beta);
+        board[m] = EMPTY;
+        if (value < worst) { worst = value; }
+        if (worst < beta) { beta = worst; }
+        if (beta <= alpha) { break; }
+    }
+    return worst;
+}
+
+fn tactical_move(board, mark) {
+    let moves = available_moves(board);
+    for (m in moves) {
+        board[m] = mark;
+        let result = judge(board);
+        board[m] = EMPTY;
+        if (result.winner == mark) { return m; }
+    }
+    for (m in moves) {
+        board[m] = other_mark(mark);
+        let result = judge(board);
+        board[m] = EMPTY;
+        if (result.winner == other_mark(mark)) { return m; }
+    }
+    return -1;
+}
+
+fn prefer_position(board) {
+    let moves = available_moves(board);
+    if (contains(moves, 4)) { return 4; }
+    let corners = [0, 2, 6, 8];
+    for (c in corners) {
+        if (contains(moves, c)) { return c; }
+    }
+    return moves[0];
+}
+
+fn best_move(board, mark, level) {
+    let moves = available_moves(board);
+    if (len(moves) == 0) { return -1; }
+    if (level == "easy") {
+        return moves[rand_int(0, len(moves) - 1)];
+    }
+    if (level == "normal") {
+        let tactical = tactical_move(board, mark);
+        if (tactical >= 0) { return tactical; }
+        return prefer_position(board);
+    }
+
+    let best_score = -1000;
+    let choice = moves[0];
+    for (m in moves) {
+        board[m] = mark;
+        let value = minimax(board, mark, 0, false, -1000, 1000);
+        board[m] = EMPTY;
+        if (value > best_score) {
+            best_score = value;
+            choice = m;
+        }
+    }
+    return choice;
+}
+
+# ---------------- 交互 ----------------
+
+fn prompt(text) {
+    let raw = ask(text);
+    if (raw == nil) { return nil; }
+    return trim(raw);
+}
+
+fn read_human_move(board) {
+    while (true) {
+        let raw = prompt("你的落子（1-9，输入 q 认输）: ");
+        if (raw == nil or raw == "q" or raw == "Q") { return -1; }
+        let number = 0;
+        let valid = true;
+        try {
+            number = int(raw);
+        } catch e {
+            valid = false;
+        }
+        if (not valid or number < 1 or number > 9) {
+            say("  ! 请输入 1 到 9 之间的数字。");
+            continue;
+        }
+        if (board[number - 1] != EMPTY) {
+            say("  ! 第 " + str(number) + " 格已经有人占了。");
+            continue;
+        }
+        return number - 1;
+    }
+}
+
+fn pause() {
+    prompt("按回车继续……");
+}
+
+# ---------------- 统计 ----------------
+
+fn empty_stats() {
+    return Stats { wins: 0, losses: 0, draws: 0 };
+}
+
+fn load_stats() {
+    if (not file_exists(SCORE_FILE)) { return empty_stats(); }
+    let parts = split(trim(read_file(SCORE_FILE)), ",");
+    if (len(parts) != 3) { return empty_stats(); }
+    let result = empty_stats();
+    try {
+        result.wins = int(parts[0]);
+        result.losses = int(parts[1]);
+        result.draws = int(parts[2]);
+    } catch e {
+        return empty_stats();
+    }
+    return result;
+}
+
+fn save_stats(stats) {
+    write_file(SCORE_FILE, str(stats.wins) + "," + str(stats.losses) + "," + str(stats.draws));
+}
+
+fn show_stats(stats) {
+    let total = stats.wins + stats.losses + stats.draws;
+    say("");
+    say("  战绩（胜 / 负 / 平）：" + ([stats.wins, stats.losses, stats.draws] |> join(" / ")));
+    say("  总局数：" + str(total));
+    if (total > 0) {
+        let rate = floor(stats.wins * 100 / total);
+        say("  胜率：" + str(rate) + "%");
+    }
+}
+
+# ---------------- 对局 ----------------
+
+fn finish_game(board, result, mode, stats) {
+    render(board);
+    if (result.winner == "draw") {
+        say("  平局！");
+        if (mode == "human") { stats.draws += 1; }
+        return "draw";
+    }
+    if (mode == "human") {
+        if (result.winner == HUMAN) {
+            say("  你赢了！");
+            stats.wins += 1;
+            return "win";
+        }
+        say("  电脑获胜。");
+        stats.losses += 1;
+        return "loss";
+    }
+    say("  " + result.winner + " 方获胜。");
+    return "over";
+}
+
+fn play_human(level, stats) {
+    let board = new_board();
+    let turn = HUMAN;
+    say("");
+    say("  你执 " + HUMAN + " 先手，电脑执 " + MACHINE + "（难度：" + level + "）");
+
+    while (true) {
+        let result = judge(board);
+        if (result.over) { return finish_game(board, result, "human", stats); }
+
+        if (turn == HUMAN) {
+            render(board);
+            let move = read_human_move(board);
+            if (move < 0) {
+                say("  本局结束。");
+                return "quit";
+            }
+            board[move] = HUMAN;
+        } else {
+            say("  电脑思考中……");
+            let move = best_move(board, MACHINE, level);
+            if (move < 0) { return "quit"; }
+            board[move] = MACHINE;
+            say("  电脑落子于第 " + str(move + 1) + " 格。");
+        }
+        turn = other_mark(turn);
+    }
+}
+
+fn play_machine(level_x, level_o) {
+    let board = new_board();
+    let turn = HUMAN;
+    say("");
+    say("  " + HUMAN + " 方难度：" + level_x + "，" + MACHINE + " 方难度：" + level_o);
+
+    while (true) {
+        let result = judge(board);
+        if (result.over) { return finish_game(board, result, "machine", empty_stats()); }
+        let level = level_o;
+        if (turn == HUMAN) { level = level_x; }
+        let move = best_move(board, turn, level);
+        if (move < 0) { return "quit"; }
+        board[move] = turn;
+        render(board);
+        say("  " + turn + " 落子于第 " + str(move + 1) + " 格。");
+        turn = other_mark(turn);
+    }
+}
+
+fn choose_level(current) {
+    say("");
+    say("  可选难度：1) easy  2) normal  3) hard");
+    let choice = prompt("请选择难度（当前 " + current + "）: ");
+    let picked = when (choice) {
+        "1" => "easy",
+        "2" => "normal",
+        "3" => "hard",
+        _ => ""
+    };
+    if (picked == "") {
+        say("  难度保持不变。");
+        return current;
+    }
+    return picked;
+}
+
+# ---------------- 主流程 ----------------
+
+fn banner() {
+    say("========================================");
+    say("            JZY 井字棋  v1.0");
+    say("        由编程 Agent 使用 JZY 编写");
+    say("========================================");
+    say("  规则：轮流落子，先连成三子者胜。");
+    say("  格子编号：");
+    say("      1 | 2 | 3");
+    say("     ---+---+---");
+    say("      4 | 5 | 6");
+    say("     ---+---+---");
+    say("      7 | 8 | 9");
+}
+
+fn menu(stats, level) {
+    say("");
+    say("  ------------ 主菜单 ------------");
+    say("   1) 人机对战");
+    say("   2) AI 自我对弈（演示）");
+    say("   3) 设置难度（当前 " + level + "）");
+    say("   4) 查看战绩");
+    say("   0) 退出");
+    let choice = prompt("  请选择: ");
+    if (choice == "1") {
+        let outcome = play_human(level, stats);
+        if (outcome != "quit") { show_stats(stats); save_stats(stats); }
+        return level;
+    }
+    if (choice == "2") {
+        play_machine(level, "normal");
+        return level;
+    }
+    if (choice == "3") { return choose_level(level); }
+    if (choice == "4") {
+        show_stats(stats);
+        pause();
+        return level;
+    }
+    if (choice == "0" or choice == nil) {
+        say("  再见！");
+        return "exit";
+    }
+    say("  ! 无法识别的选项。");
+    return level;
+}
+
+fn main() {
+    banner();
+    let stats = load_stats();
+    let level = "hard";
+    let running = true;
+    while (running) {
+        let next = menu(stats, level);
+        if (next == "exit") {
+            running = false;
+        } else {
+            level = next;
+        }
+    }
+    save_stats(stats);
+}
+
+main();
