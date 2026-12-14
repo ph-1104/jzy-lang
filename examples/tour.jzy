@@ -1,0 +1,98 @@
+# JZY 语言特性巡览：python jzy.py run examples/tour.jzy
+
+say("=========== 1. 基本类型与运算 ===========");
+let n = 17;
+let pi = 3.14159;
+let text = "JZY";
+say("整数:", n, " 浮点:", pi, " 字符串:", text);
+say("整除 #{n} // 5 = #{n // 5}，取余 #{n % 5}，真除 #{n} / 5 = #{n / 5}");
+say("幂运算: pow(2, 10) = #{pow(2, 10)}，开方: sqrt(2) = #{sqrt(2)}");
+
+say("");
+say("=========== 2. 数组与内置函数 ===========");
+let scores = [88, 92, 75, 60, 95];
+say("原始:", scores);
+say("排序:", scores |> sort);
+say("求和:", sum(scores), " 平均:", floor(sum(scores) / len(scores)));
+say("前三个:", scores[0..3], " 最后一个:", scores[-1]);
+push(scores, 100);
+say("追加后长度:", len(scores));
+
+say("");
+say("=========== 3. 结构体 ===========");
+struct Student { name, score, tags }
+let stu = Student { name: "阿一", score: 92, tags: ["编程", "语言"] };
+say("学生:", stu);
+say("字段名:", fields(stu) |> join(", "));
+stu.score = 95;
+say("加分后:", stu.score);
+
+say("");
+say("=========== 4. 分支与 when ===========");
+fn grade(score) {
+    return when (score) {
+        90..=100 => "优秀",
+        80..90 => "良好",
+        60..80 => "及格",
+        _ => "不及格"
+    };
+}
+for (s in [95, 85, 70, 30]) {
+    say("  #{s} 分 -> #{grade(s)}");
+}
+
+say("");
+say("=========== 5. 循环 ===========");
+let total = 0;
+for (i in 1..=100) { total += i; }
+say("1 到 100 求和:", total);
+
+let i = 1;
+let factorial = 1;
+while (i <= 6) {
+    factorial *= i;
+    i += 1;
+}
+say("6! =", factorial);
+
+let countdown = loop {
+    i -= 1;
+    if (i <= 0) { break "发射！"; }
+};
+say(countdown);
+
+say("");
+say("=========== 6. 函数与闭包 ===========");
+fn make_adder(base) {
+    fn add(x) { return x + base; }
+    return add;
+}
+let add100 = make_adder(100);
+say("add100(23) =", add100(23));
+
+fn fib(n) {
+    if (n < 2) { return n; }
+    return fib(n - 1) + fib(n - 2);
+}
+say("fib(15) =", fib(15), " 前 10 项:", [fib(0), fib(1), fib(2), fib(3), fib(4), fib(5), fib(6), fib(7), fib(8), fib(9)]);
+
+say("");
+say("=========== 7. 管道 ===========");
+let sentence = "  the Quick brown FOX  ";
+say("处理结果:", sentence |> trim |> lower |> split(" ") |> join("-"));
+
+say("");
+say("=========== 8. 异常处理 ===========");
+try {
+    let bad = int("不是数字");
+} catch err {
+    say("捕获到错误:", err);
+}
+try {
+    throw "自定义异常";
+} catch err {
+    say("抛出并捕获:", err);
+}
+
+say("");
+say("=========== 巡览结束 ===========");
