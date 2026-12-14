@@ -1,0 +1,72 @@
+<Slide style={{ width: 1280, height: 720, padding: '32px 44px', background: '#FFFFFF', flexDirection: 'column', gap: 18 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 40 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 6, height: 36, background: '#1E4FA8' }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>性能优化：三轮热路径改造</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#6B7789' }}>05 性能</Text>
+    </Box>
+    <Box style={{ height: 486, flexDirection: 'row', gap: 22 }}>
+        <Box style={{ width: 660, flexDirection: 'column', gap: 10 }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>优化前后（同一台机器实测）</Text>
+            <Table
+                style={{ width: '100%', height: 288 }}
+                defaultTextStyle={{ fontSize: 16, textAlign: 'left', color: '#1A2230' }}
+                defaultCellStyle={{
+                    padding: '6px 12px',
+                    border: {
+                        left: { width: 0, color: '#FFFFFF' },
+                        right: { width: 0, color: '#FFFFFF' },
+                        top: { width: 0, color: '#FFFFFF' },
+                        bottom: { width: 1, color: '#D6DCE5' },
+                    },
+                }}
+                cells={[
+                    [
+                        { text: '基准', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                        { text: '优化前', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                        { text: '优化后', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                        { text: '提升', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                    ],
+                    ['loop_sum', '4342 ms', '2548 ms', { text: '41%', textStyle: { bold: true, color: '#1E4FA8' } }],
+                    ['fib(25)', '1070 ms', '788 ms', { text: '26%', textStyle: { bold: true, color: '#1E4FA8' } }],
+                    ['matrix', '1081 ms', '842 ms', { text: '22%', textStyle: { bold: true, color: '#1E4FA8' } }],
+                    ['sieve', '900 ms', '655 ms', { text: '27%', textStyle: { bold: true, color: '#1E4FA8' } }],
+                    ['array_ops', '652 ms', '427 ms', { text: '35%', textStyle: { bold: true, color: '#1E4FA8' } }],
+                    ['struct_ops', '671 ms', '477 ms', { text: '29%', textStyle: { bold: true, color: '#1E4FA8' } }],
+                ]}
+            />
+            <Text style={{ fontSize: 14, color: '#6B7789' }}>回归验证：优化后 24 个用例、334 个断言仍全部通过。</Text>
+        </Box>
+        <Box style={{ width: 510, flexDirection: 'column', gap: 12 }}>
+            <Box style={{ padding: 16, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>第一轮：整数运算快路径</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55 }}>
+                    两侧都是整数时直接内联加减乘除与比较，跳过三层通用类型分派与 isinstance 链。
+                </Text>
+            </Box>
+            <Box style={{ padding: 16, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>第二轮：变量访问内联</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55 }}>
+                    标识符求值与赋值不再经过方法调用，直接沿作用域链的字典查找；let 直接写字典并维护常量集合。
+                </Text>
+            </Box>
+            <Box style={{ padding: 16, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>第三轮：条件判断去函数化</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.55 }}>
+                    JZY 所有值的真值与 Python 原生真值一致，循环与分支里直接用对象本身做判断。
+                </Text>
+            </Box>
+            <Box style={{ padding: 16, background: '#1E4FA8', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>收益来自"少调用"</Text>
+                <Text style={{ fontSize: 14, color: '#E8EFF8', lineHeight: 1.55 }}>
+                    热循环每轮省下 3～4 次 Python 函数调用（每次约 60～80 ns），正好对应实测的 30% 提升。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#6B7789' }}>JZY 语言设计与实现 · 金子一</Text>
+        <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>12 / 15</Text>
+    </Box>
+</Slide>

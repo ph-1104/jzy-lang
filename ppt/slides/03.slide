@@ -1,0 +1,51 @@
+<Slide style={{ width: 1280, height: 720, padding: '32px 44px', background: '#FFFFFF', flexDirection: 'column', gap: 18 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 40 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 6, height: 36, background: '#1E4FA8' }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>设计目标与关键取舍</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#6B7789' }}>02 语言设计</Text>
+    </Box>
+    <Box style={{ height: 486, flexDirection: 'column', gap: 16 }}>
+        <Box style={{ flexDirection: 'row', gap: 20, height: 200 }}>
+            <Box style={{ width: 586, padding: 22, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 10 }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>目标一</Text>
+                <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>一周内可完整实现</Text>
+                <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>
+                    解释器必须简单到一个人能读懂、能测完：手写词法、递归下降语法、树遍历求值，不引入编译后端与运行时库。
+                </Text>
+            </Box>
+            <Box style={{ width: 586, padding: 22, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 10 }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>目标二</Text>
+                <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>语义要求全覆盖</Text>
+                <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>
+                    整数与字符串、数组与结构体、输入输出、分支循环、函数定义与调用，五项要求都有专门语法与测试用例支撑。
+                </Text>
+            </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 20, height: 200 }}>
+            <Box style={{ width: 586, padding: 22, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 10 }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>目标三</Text>
+                <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>有辨识度，不做翻译</Text>
+                <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>
+                    say / when / 管道 / 双区间 / loop 取值 / 固定字段结构体，六处与主流语言明确不同，且互相配合。
+                </Text>
+            </Box>
+            <Box style={{ width: 586, padding: 22, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 10 }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>目标四</Text>
+                <Text style={{ fontSize: 24, fontWeight: 'bold', color: '#0E3F8C' }}>对 AI 友好</Text>
+                <Text style={{ fontSize: 17, color: '#4A5568', lineHeight: 1.6 }}>
+                    语法可用一页讲清；条件强制括号消除歧义；配套 AI 指南与技能包，让 Agent 一次写对。
+                </Text>
+            </Box>
+        </Box>
+        <Box style={{ height: 54, flexDirection: 'row', alignItems: 'center', gap: 12, padding: '0px 22px', background: '#1E4FA8', borderRadius: 8 }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#FFFFFF' }}>取舍原则</Text>
+            <Text style={{ fontSize: 18, color: '#E8EFF8' }}>宁可少一个特性，也不让语法产生歧义；宁可多写一个分号，也不让解析器猜换行。</Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#6B7789' }}>JZY 语言设计与实现 · 金子一</Text>
+        <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>03 / 15</Text>
+    </Box>
+</Slide>

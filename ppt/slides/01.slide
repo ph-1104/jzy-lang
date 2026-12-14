@@ -1,0 +1,34 @@
+<Slide style={{ width: 1280, height: 720, padding: '0px', background: '#F7F9FC', flexDirection: 'column' }}>
+    <Box style={{ position: 'absolute', left: 0, top: 0, width: 12, height: 720, background: '#1E4FA8' }} />
+    <Box style={{ position: 'absolute', right: 40, top: 40, width: 320, height: 320, borderRadius: 160, background: '#E8EFF8' }} />
+    <Box style={{ padding: '96px 96px 0px 104px', flexDirection: 'column' }}>
+        <Text style={{ fontSize: 16, letterSpacing: 4, color: '#3D7BD9', fontWeight: 'bold' }}>PROGRAMMING PRACTICE · FINAL PROJECT</Text>
+        <Text style={{ fontSize: 78, fontWeight: 'bold', color: '#0E3F8C', marginTop: 20, lineHeight: 1.12 }}>JZY 语言</Text>
+        <Text style={{ fontSize: 78, fontWeight: 'bold', color: '#1A2230', lineHeight: 1.12 }}>设计与实现</Text>
+        <Box style={{ width: 120, height: 6, background: '#1E4FA8', marginTop: 28 }} />
+        <Text style={{ fontSize: 24, color: '#4A5568', marginTop: 26, lineHeight: 1.6 }}>
+            一门自主设计的解释型通用脚本语言
+        </Text>
+        <Text style={{ fontSize: 19, color: '#6B7789', marginTop: 10, lineHeight: 1.7 }}>
+            词法分析 · 语法分析 · 树遍历求值器 · 黑盒测试集 · 性能基准 · AI 开发指南 · 示例应用
+        </Text>
+    </Box>
+    <Box style={{ position: 'absolute', left: 104, bottom: 64, flexDirection: 'row', alignItems: 'flex-end', gap: 48 }}>
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 15, color: '#6B7789' }}>作者</Text>
+            <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#1A2230' }}>金子一</Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 15, color: '#6B7789' }}>课程</Text>
+            <Text style={{ fontSize: 22, color: '#4A5568' }}>程序设计实践</Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 15, color: '#6B7789' }}>日期</Text>
+            <Text style={{ fontSize: 22, color: '#4A5568' }}>2026-12-14</Text>
+        </Box>
+        <Box style={{ flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 15, color: '#6B7789' }}>版本</Text>
+            <Text style={{ fontSize: 22, color: '#1E4FA8', fontWeight: 'bold' }}>v1.0</Text>
+        </Box>
+    </Box>
+</Slide>

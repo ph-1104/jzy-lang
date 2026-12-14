@@ -1,0 +1,74 @@
+<Slide style={{ width: 1280, height: 720, padding: '32px 44px', background: '#FFFFFF', flexDirection: 'column', gap: 18 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 40 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 6, height: 36, background: '#1E4FA8' }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>总结与现场演示</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#6B7789' }}>08 收尾</Text>
+    </Box>
+    <Box style={{ height: 486, flexDirection: 'row', gap: 24 }}>
+        <Box style={{ width: 520, flexDirection: 'column', gap: 10 }}>
+            <Box style={{ padding: 16, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>做成了什么</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.6 }}>
+                    一门语法自洽、语义完整、可被机器稳定生成的脚本语言；2400 行解释器、24 个用例、7 组基准、4 份文档、1 个 386 行的应用。
+                </Text>
+            </Box>
+            <Box style={{ padding: 16, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>最大的收获</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.6 }}>
+                    "语法规则"必须为"实现与测试"服务：强制括号、强制分号、固定字段，都是为了让错误更早暴露、让测试更稳。
+                </Text>
+            </Box>
+            <Box style={{ padding: 16, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>已知局限</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.6 }}>
+                    树遍历导致约为 CPython 的 1/22；无编译期类型检查、无并发、include 无命名空间。后续可做字节码编译与局部变量槽位化。
+                </Text>
+            </Box>
+            <Box style={{ padding: 16, background: '#1E4FA8', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#FFFFFF' }}>一句话总结</Text>
+                <Text style={{ fontSize: 14, color: '#E8EFF8', lineHeight: 1.6 }}>
+                    语言设计是"约束的艺术"：每加一条规则，都要问它是否让实现更简单、测试更确定。
+                </Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 648, flexDirection: 'column', gap: 10 }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>现场演示顺序（约 6 分钟）</Text>
+            <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8', width: 22 }}>1</Text>
+                <Text style={{ fontSize: 15, color: '#1A2230' }}>python jzy.py version　—　版本与入口</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8', width: 22 }}>2</Text>
+                <Text style={{ fontSize: 15, color: '#1A2230' }}>run examples/tour.jzy　—　语言特性巡览</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8', width: 22 }}>3</Text>
+                <Text style={{ fontSize: 15, color: '#1A2230' }}>tests/run_tests.py　—　24 个用例与覆盖矩阵</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8', width: 22 }}>4</Text>
+                <Text style={{ fontSize: 15, color: '#1A2230' }}>bench/run_bench.py -n 1　—　性能对照</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8', width: 22 }}>5</Text>
+                <Text style={{ fontSize: 15, color: '#1A2230' }}>run apps/tictactoe/main.jzy　—　现场对局</Text>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 10, alignItems: 'center' }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#1E4FA8', width: 22 }}>6</Text>
+                <Text style={{ fontSize: 15, color: '#1A2230' }}>GitHub 仓库　—　提交历史与 v1.0 标签</Text>
+            </Box>
+            <Box style={{ marginTop: 6, padding: '14px 16px', background: '#E8EFF8', borderRadius: 8, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>可能被问到的问题</Text>
+                <Text style={{ fontSize: 14, color: '#0E3F8C', lineHeight: 1.6 }}>
+                    为什么不用 Python 的 parser？为什么条件要括号？为什么循环体复用作用域？答案都在 docs/ 里。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#6B7789' }}>JZY 语言设计与实现 · 金子一 · 2026-12-14</Text>
+        <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>15 / 15</Text>
+    </Box>
+</Slide>

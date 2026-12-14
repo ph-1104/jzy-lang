@@ -1,0 +1,76 @@
+<Slide style={{ width: 1280, height: 720, padding: '32px 44px', background: '#FFFFFF', flexDirection: 'column', gap: 18 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 40 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 6, height: 36, background: '#1E4FA8' }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>编程 Agent 用 JZY 写出的应用</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#6B7789' }}>06 应用</Text>
+    </Box>
+    <Box style={{ height: 486, flexDirection: 'row', gap: 22 }}>
+        <Box style={{ width: 452, flexDirection: 'column', gap: 12 }}>
+            <Box style={{ padding: 18, background: '#1E4FA8', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 14, color: '#E8EFF8' }}>应用</Text>
+                <Text style={{ fontSize: 26, fontWeight: 'bold', color: '#FFFFFF' }}>JZY 井字棋</Text>
+                <Text style={{ fontSize: 15, color: '#E8EFF8' }}>386 行 / 25 个函数 / 5 个分层</Text>
+            </Box>
+            <Box style={{ padding: 16, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>分层结构</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.6 }}>
+                    棋盘与判定 / 搜索与难度 / 交互与校验 / 战绩持久化 / 流程与菜单
+                </Text>
+            </Box>
+            <Box style={{ padding: 16, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>三档 AI</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.6 }}>
+                    easy 随机 / normal 战术优先 / hard 极小化极大 + α-β 剪枝（不会输）
+                </Text>
+            </Box>
+            <Box style={{ padding: 16, background: '#E8EFF8', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#0E3F8C' }}>可靠性</Text>
+                <Text style={{ fontSize: 14, color: '#0E3F8C', lineHeight: 1.6 }}>
+                    输入越界、非数字、重复落子、q 退出、EOF 提前结束都有处理；战绩落盘。
+                </Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 716, flexDirection: 'column', gap: 12 }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>三轮开发过程（详见 docs/agent-log.md）</Text>
+            <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start', padding: '12px 16px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8 }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', width: 30 }}>1</Text>
+                <Box style={{ flexDirection: 'column', gap: 3 }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230' }}>首轮 300 行，语法零错误</Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>
+                        运行暴露三个问题：EOF 时 ask 返回 nil 崩溃、非法输入未拦截、机机模式角色混用。
+                    </Text>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start', padding: '12px 16px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8 }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', width: 30 }}>2</Text>
+                <Box style={{ flexDirection: 'column', gap: 3 }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230' }}>第二轮修算法</Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>
+                        极小化极大最初把"AI 是最大化方"写死，机机对弈后手会送分；改为参数化 me / 对手后正确。
+                    </Text>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 14, alignItems: 'flex-start', padding: '12px 16px', background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8 }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', width: 30 }}>3</Text>
+                <Box style={{ flexDirection: 'column', gap: 3 }}>
+                    <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1A2230' }}>第三轮补自动化测试</Text>
+                    <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.5 }}>
+                        5 个脚本化场景，覆盖正常对局、战绩、难度切换、非法选项、AI 自对弈；断言改为不变量。
+                    </Text>
+                </Box>
+            </Box>
+            <Box style={{ padding: '12px 16px', background: '#0E3F8C', borderRadius: 8, flexDirection: 'column', gap: 4 }}>
+                <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#FFFFFF' }}>给 Agent 的文档因此长成这样</Text>
+                <Text style={{ fontSize: 14, color: '#E8EFF8', lineHeight: 1.5 }}>
+                    骨架 → 内置函数表 → 16 条陷阱 → 验证命令，四条铁律让 300 行一次通过语法检查。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#6B7789' }}>JZY 语言设计与实现 · 金子一</Text>
+        <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>13 / 15</Text>
+    </Box>
+</Slide>

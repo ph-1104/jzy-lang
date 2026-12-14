@@ -1,0 +1,75 @@
+<Slide style={{ width: 1280, height: 720, padding: '32px 44px', background: '#FFFFFF', flexDirection: 'column', gap: 18 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 40 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 6, height: 36, background: '#1E4FA8' }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>性能测试：与 CPython 同算法对照</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#6B7789' }}>05 性能</Text>
+    </Box>
+    <Box style={{ height: 486, flexDirection: 'row', gap: 22 }}>
+        <Box style={{ width: 420, flexDirection: 'column', gap: 12 }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>测试方法</Text>
+            <Box style={{ padding: 14, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8 }}>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6 }}>
+                    七组基准各写两份实现，算法逐句对应，不使用对方的语法捷径。
+                </Text>
+            </Box>
+            <Box style={{ padding: 14, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8 }}>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6 }}>
+                    两边都打印 CHECKSUM，运行器校验一致，确保做的功相同。
+                </Text>
+            </Box>
+            <Box style={{ padding: 14, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8 }}>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6 }}>
+                    每项重复 3 次取最小值，只统计被测代码段，不含解释器启动的 150ms。
+                </Text>
+            </Box>
+            <Box style={{ padding: 14, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 8 }}>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6 }}>
+                    环境：Ryzen 7 5800H / 16GB / Windows 11 / CPython 3.13.14。
+                </Text>
+            </Box>
+        </Box>
+        <Box style={{ width: 750, flexDirection: 'column', gap: 10 }}>
+            <Table
+                style={{ width: '100%', height: 316 }}
+                defaultTextStyle={{ fontSize: 16, textAlign: 'left', color: '#1A2230' }}
+                defaultCellStyle={{
+                    padding: '6px 12px',
+                    border: {
+                        left: { width: 0, color: '#FFFFFF' },
+                        right: { width: 0, color: '#FFFFFF' },
+                        top: { width: 0, color: '#FFFFFF' },
+                        bottom: { width: 1, color: '#D6DCE5' },
+                    },
+                }}
+                cells={[
+                    [
+                        { text: '基准', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                        { text: '工作量', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                        { text: 'JZY', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                        { text: 'CPython', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                        { text: '倍数', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                    ],
+                    ['fib(25)', '24.3 万次函数调用', '788 ms', '10 ms', '81.9x'],
+                    ['loop_sum', '100 万次迭代', '2548 ms', '127 ms', '20.0x'],
+                    ['array_ops', '10 万元素', '427 ms', '19 ms', '22.8x'],
+                    ['string_ops', '5000 轮字符串', '29 ms', '5 ms', '6.1x'],
+                    ['sieve', '10 万以内素数', '655 ms', '31 ms', '21.2x'],
+                    ['struct_ops', '5 万结构体', '477 ms', '25 ms', '18.8x'],
+                    ['matrix', '21.6 万次乘加', '842 ms', '25 ms', '33.3x'],
+                ]}
+            />
+            <Box style={{ height: 128, padding: '14px 18px', background: '#E8EFF8', borderRadius: 8, flexDirection: 'column', gap: 8 }}>
+                <Text style={{ fontSize: 17, fontWeight: 'bold', color: '#0E3F8C' }}>结论：几何平均 22.6 倍，符合"树遍历 vs 字节码"的预期</Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.55 }}>
+                    函数调用最贵（81.9x）；字符串处理差距最小（6.1x），因为重活由宿主完成；循环与容器操作稳定在 20 倍左右。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#6B7789' }}>JZY 语言设计与实现 · 金子一</Text>
+        <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>11 / 15</Text>
+    </Box>
+</Slide>

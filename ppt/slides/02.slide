@@ -1,0 +1,47 @@
+<Slide style={{ width: 1280, height: 720, padding: '32px 44px', background: '#FFFFFF', flexDirection: 'column', gap: 18 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 40 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 6, height: 36, background: '#1E4FA8' }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>作业要求与完成情况</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#6B7789' }}>01 概览</Text>
+    </Box>
+    <Box style={{ height: 486, flexDirection: 'column', gap: 14 }}>
+        <Table
+            style={{ width: '100%', height: 420 }}
+            defaultTextStyle={{ fontSize: 18, textAlign: 'left', color: '#1A2230' }}
+            defaultCellStyle={{
+                padding: '12px 16px',
+                border: {
+                    left: { width: 0, color: '#FFFFFF' },
+                    right: { width: 0, color: '#FFFFFF' },
+                    top: { width: 0, color: '#FFFFFF' },
+                    bottom: { width: 1, color: '#D6DCE5' },
+                },
+            }}
+            cells={[
+                [
+                    { text: '作业要求', textStyle: { bold: true, color: '#FFFFFF', fontSize: 19 }, cellStyle: { background: { color: '#1E4FA8' } } },
+                    { text: '本项目交付物', textStyle: { bold: true, color: '#FFFFFF', fontSize: 19 }, cellStyle: { background: { color: '#1E4FA8' } } },
+                    { text: '规模 / 结果', textStyle: { bold: true, color: '#FFFFFF', fontSize: 19 }, cellStyle: { background: { color: '#1E4FA8' } } },
+                ],
+                ['解释器实现', 'src/jzy/ 七个模块 + 命令行入口', '2400 行 Python，零第三方依赖'],
+                ['黑盒测试集', 'tests/cases + 一键运行器', '24 个用例、334 个断言'],
+                ['性能测试', 'bench/ 七组同算法基准', '几何平均为 CPython 的 1/22.6'],
+                ['语法与开发指南', 'syntax.md / dev-guide.md / ai-guide.md / SKILL.md', '四份文档，覆盖人与自然语言使用者'],
+                ['Agent 开发的应用', 'apps/tictactoe（井字棋）', '386 行，含极小化极大 AI'],
+                ['Git 历史 / 演示', '13 次提交（12-08 至 12-14）+ 本 PPT', '每天都有提交，含 v1.0 标签'],
+            ]}
+        />
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12, padding: '14px 22px', background: '#E8EFF8', borderRadius: 8 }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1E4FA8' }}>一句话</Text>
+            <Text style={{ fontSize: 18, color: '#1A2230' }}>
+                从零实现一门语言的全部链路：设计 → 词法 → 语法 → 求值 → 测试 → 调优 → 文档 → 应用
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#6B7789' }}>JZY 语言设计与实现 · 金子一</Text>
+        <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>02 / 15</Text>
+    </Box>
+</Slide>

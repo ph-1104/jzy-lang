@@ -1,0 +1,76 @@
+<Slide style={{ width: 1280, height: 720, padding: '32px 44px', background: '#FFFFFF', flexDirection: 'column', gap: 18 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 40 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 6, height: 36, background: '#1E4FA8' }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>语言一览：一段代码看全</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#6B7789' }}>02 语言设计</Text>
+    </Box>
+    <Box style={{ height: 486, flexDirection: 'row', gap: 22 }}>
+        <Box style={{ width: 690, padding: 0 }}>
+            <CodeBlock
+                width={690}
+                fontSize={13}
+                language='javascript'
+                theme='github-light'
+                macHeader={true}
+                code={`# 结构体 + when + 插值 + 管道
+struct Student { name, score }
+
+fn grade(score) {
+    return when (score) {
+        90..=100 => "A",
+        80..90   => "B",
+        _        => "D"
+    };
+}
+
+let list = [Student { name: "阿一", score: 95 }];
+let names = [];
+for (s in list) {
+    push(names, s.name + ":" + grade(s.score));
+}
+say("名单: " + (names |> join(", ")));`}
+            />
+        </Box>
+        <Box style={{ width: 466, flexDirection: 'column', gap: 16 }}>
+            <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', width: 28 }}>1</Text>
+                <Box style={{ flexDirection: 'column', gap: 4 }}>
+                    <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>语句以分号结束</Text>
+                    <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.55 }}>没有"换行是否续行"的规则，报错位置更准。</Text>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', width: 28 }}>2</Text>
+                <Box style={{ flexDirection: 'column', gap: 4 }}>
+                    <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>条件强制圆括号</Text>
+                    <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.55 }}>与结构体字面量的花括号写法彻底分离，无需回溯。</Text>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', width: 28 }}>3</Text>
+                <Box style={{ flexDirection: 'column', gap: 4 }}>
+                    <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>when 是表达式</Text>
+                    <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.55 }}>可直接 return、赋值、插入，无需额外临时变量。</Text>
+                </Box>
+            </Box>
+            <Box style={{ flexDirection: 'row', gap: 12, alignItems: 'flex-start' }}>
+                <Text style={{ fontSize: 22, fontWeight: 'bold', color: '#1E4FA8', width: 28 }}>4</Text>
+                <Box style={{ flexDirection: 'column', gap: 4 }}>
+                    <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#1A2230' }}>管道让数据流从左到右</Text>
+                    <Text style={{ fontSize: 16, color: '#4A5568', lineHeight: 1.55 }}>`x |&gt; f(g)` 等价于 `f(g, x)`，避免嵌套调用。</Text>
+                </Box>
+            </Box>
+            <Box style={{ padding: '14px 16px', background: '#E8EFF8', borderRadius: 8 }}>
+                <Text style={{ fontSize: 16, color: '#0E3F8C', lineHeight: 1.55 }}>
+                    全部特性只需一页 EBNF 描述，这是"可被 AI 稳定生成"的前提。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#6B7789' }}>JZY 语言设计与实现 · 金子一</Text>
+        <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>04 / 15</Text>
+    </Box>
+</Slide>

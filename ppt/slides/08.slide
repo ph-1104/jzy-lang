@@ -1,0 +1,53 @@
+<Slide style={{ width: 1280, height: 720, padding: '32px 44px', background: '#FFFFFF', flexDirection: 'column', gap: 18 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 40 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 6, height: 36, background: '#1E4FA8' }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>求值器的三个关键设计</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#6B7789' }}>03 实现</Text>
+    </Box>
+    <Box style={{ height: 486, flexDirection: 'column', gap: 16 }}>
+        <Box style={{ flexDirection: 'row', gap: 16, height: 392 }}>
+            <Box style={{ width: 386, padding: 18, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 10 }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>01 作用域</Text>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>Env 链</Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.65 }}>
+                    每个作用域是一个字典加父指针。查找与赋值都沿链走，命中即返回；常量存在独立集合里，赋值时检查。
+                </Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.65 }}>
+                    闭包就是"函数值 + 定义处的 Env"，因此嵌套函数天然携带外层变量。
+                </Text>
+            </Box>
+            <Box style={{ width: 386, padding: 18, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 10 }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>02 控制流</Text>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>信号与表达式</Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.65 }}>
+                    break 可带值，loop 捕获它作为整个表达式的值；while / for 捕获后忽略值。返回值同理，用专用信号穿过嵌套块。
+                </Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.65 }}>
+                    好处是求值函数不需要层层判断"是否要退出"，代码扁平。
+                </Text>
+            </Box>
+            <Box style={{ width: 386, padding: 18, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 10 }}>
+                <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#3D7BD9' }}>03 错误</Text>
+                <Text style={{ fontSize: 21, fontWeight: 'bold', color: '#0E3F8C' }}>位置与调用栈</Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.65 }}>
+                    运行时错误携带行号，向上穿过函数调用时逐层追加帧，最终打印"由内向外"的调用栈。
+                </Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.65 }}>
+                    用户 throw 的值存在 payload 里，catch 拿到原始值（可以是结构体），而内置错误拿到信息字符串。
+                </Text>
+            </Box>
+        </Box>
+        <Box style={{ height: 78, padding: '12px 20px', background: '#0E3F8C', borderRadius: 8, flexDirection: 'column', gap: 6 }}>
+            <Text style={{ fontSize: 15, fontWeight: 'bold', color: '#E8EFF8' }}>真实错误输出</Text>
+            <Text style={{ fontSize: 15, color: '#FFFFFF', lineHeight: 1.5 }}>
+                [JZY 运行时错误] 第 2 行: 除数为 0　│　调用栈：在 divide 中，第 2 行 → 在 main 中，第 12 行
+            </Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#6B7789' }}>JZY 语言设计与实现 · 金子一</Text>
+        <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>08 / 15</Text>
+    </Box>
+</Slide>

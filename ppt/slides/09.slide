@@ -1,0 +1,52 @@
+<Slide style={{ width: 1280, height: 720, padding: '32px 44px', background: '#FFFFFF', flexDirection: 'column', gap: 18 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 40 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 6, height: 36, background: '#1E4FA8' }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>标准库与模块机制</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#6B7789' }}>03 实现</Text>
+    </Box>
+    <Box style={{ height: 486, flexDirection: 'column', gap: 14 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>53 个内置函数，按用途分九类</Text>
+            <Text style={{ fontSize: 15, color: '#6B7789' }}>容器类函数原地修改并返回自身，因此可以直接放进管道</Text>
+        </Box>
+        <Table
+            style={{ width: '100%', height: 366 }}
+            defaultTextStyle={{ fontSize: 16, textAlign: 'left', color: '#1A2230' }}
+            defaultCellStyle={{
+                padding: '6px 14px',
+                border: {
+                    left: { width: 0, color: '#FFFFFF' },
+                    right: { width: 0, color: '#FFFFFF' },
+                    top: { width: 0, color: '#FFFFFF' },
+                    bottom: { width: 1, color: '#D6DCE5' },
+                },
+            }}
+            cells={[
+                [
+                    { text: '分类', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                    { text: '代表函数', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                    { text: '数量', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                ],
+                ['输入输出', 'say / ask / eprint', '3'],
+                ['类型转换', 'type_of / str / int / float / bool / copy', '6'],
+                ['数组', 'push / pop / insert / remove / sort / reverse / slice / sum / contains / index_of / len', '11'],
+                ['结构体', 'fields / has', '2'],
+                ['字符串', 'upper / lower / trim / split / join / substr / replace / starts_with 等', '11'],
+                ['数学', 'abs / min / max / sqrt / pow / floor / ceil', '7'],
+                ['随机与时间', 'rand / rand_int / time_ms', '3'],
+                ['文件', 'read_file / write_file / append_file / file_exists', '4'],
+                ['程序控制', 'argv / exit / assert / fail', '4'],
+            ]}
+        />
+        <Box style={{ height: 44, flexDirection: 'row', alignItems: 'center', gap: 12, padding: '0px 20px', background: '#E8EFF8', borderRadius: 8 }}>
+            <Text style={{ fontSize: 16, fontWeight: 'bold', color: '#1E4FA8' }}>模块</Text>
+            <Text style={{ fontSize: 16, color: '#0E3F8C' }}>include "lib.jzy"：解析期原地展开，与主文件共享全局作用域，循环引用会被检测并报错。</Text>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#6B7789' }}>JZY 语言设计与实现 · 金子一</Text>
+        <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>09 / 15</Text>
+    </Box>
+</Slide>

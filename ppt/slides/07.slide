@@ -1,0 +1,66 @@
+<Slide style={{ width: 1280, height: 720, padding: '32px 44px', background: '#FFFFFF', flexDirection: 'column', gap: 18 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 40 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 6, height: 36, background: '#1E4FA8' }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>解释器架构：一条直线走到底</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#6B7789' }}>03 实现</Text>
+    </Box>
+    <Box style={{ height: 486, flexDirection: 'column', gap: 18 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 132 }}>
+            <Box style={{ width: 200, height: 132, padding: 14, background: '#E8EFF8', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#3D7BD9' }}>输入</Text>
+                <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>源码 .jzy</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568' }}>UTF-8，含 include</Text>
+            </Box>
+            <Text style={{ fontSize: 24, color: '#1E4FA8' }}>-&gt;</Text>
+            <Box style={{ width: 200, height: 132, padding: 14, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#3D7BD9' }}>词法分析</Text>
+                <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>Token 流</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568' }}>带行列号；插值拆片段</Text>
+            </Box>
+            <Text style={{ fontSize: 24, color: '#1E4FA8' }}>-&gt;</Text>
+            <Box style={{ width: 200, height: 132, padding: 14, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#3D7BD9' }}>语法分析</Text>
+                <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>AST</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568' }}>递归下降 + 优先级爬升</Text>
+            </Box>
+            <Text style={{ fontSize: 24, color: '#1E4FA8' }}>-&gt;</Text>
+            <Box style={{ width: 200, height: 132, padding: 14, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#3D7BD9' }}>求值</Text>
+                <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#0E3F8C' }}>树遍历</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568' }}>字典分派 + Env 链</Text>
+            </Box>
+            <Text style={{ fontSize: 24, color: '#1E4FA8' }}>-&gt;</Text>
+            <Box style={{ width: 200, height: 132, padding: 14, background: '#1E4FA8', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 13, fontWeight: 'bold', color: '#E8EFF8' }}>输出</Text>
+                <Text style={{ fontSize: 20, fontWeight: 'bold', color: '#FFFFFF' }}>结果 / 错误</Text>
+                <Text style={{ fontSize: 14, color: '#E8EFF8' }}>stdout、stderr、退出码</Text>
+            </Box>
+        </Box>
+        <Box style={{ flexDirection: 'row', gap: 16, height: 210 }}>
+            <Box style={{ width: 386, padding: 18, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 8 }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0E3F8C' }}>include 在解析期展开</Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6 }}>
+                    读到 include 就地递归读文件、解析并拼接语句列表，用栈检测循环引用。求值阶段看不到"模块"概念。
+                </Text>
+            </Box>
+            <Box style={{ width: 386, padding: 18, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 8 }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0E3F8C' }}>类型到函数的字典分派</Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6 }}>
+                    AST 节点只存数据，求值逻辑集中在 interpreter.py，用"节点类型 -&gt; 处理函数"的字典代替长串类型判断。
+                </Text>
+            </Box>
+            <Box style={{ width: 386, padding: 18, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 8 }}>
+                <Text style={{ fontSize: 19, fontWeight: 'bold', color: '#0E3F8C' }}>控制流用内部信号</Text>
+                <Text style={{ fontSize: 15, color: '#4A5568', lineHeight: 1.6 }}>
+                    return / break / continue 是三个专用异常对象，不参与用户级 try/catch，保证语义与实现互不污染。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#6B7789' }}>JZY 语言设计与实现 · 金子一</Text>
+        <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>07 / 15</Text>
+    </Box>
+</Slide>

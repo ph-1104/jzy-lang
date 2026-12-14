@@ -1,0 +1,70 @@
+<Slide style={{ width: 1280, height: 720, padding: '32px 44px', background: '#FFFFFF', flexDirection: 'column', gap: 18 }}>
+    <Box style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 40 }}>
+        <Box style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
+            <Box style={{ width: 6, height: 36, background: '#1E4FA8' }} />
+            <Text style={{ fontSize: 32, fontWeight: 'bold', color: '#1A2230' }}>数据模型与运行语义</Text>
+        </Box>
+        <Text style={{ fontSize: 14, color: '#6B7789' }}>02 语言设计</Text>
+    </Box>
+    <Box style={{ height: 486, flexDirection: 'row', gap: 24 }}>
+        <Box style={{ width: 616, flexDirection: 'column', gap: 12 }}>
+            <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#1A2230' }}>值类型（type_of 的返回值）</Text>
+            <Table
+                style={{ width: '100%', height: 392 }}
+                defaultTextStyle={{ fontSize: 16, textAlign: 'left', color: '#1A2230' }}
+                defaultCellStyle={{
+                    padding: '9px 14px',
+                    border: {
+                        left: { width: 0, color: '#FFFFFF' },
+                        right: { width: 0, color: '#FFFFFF' },
+                        top: { width: 0, color: '#FFFFFF' },
+                        bottom: { width: 1, color: '#D6DCE5' },
+                    },
+                }}
+                cells={[
+                    [
+                        { text: '类型', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                        { text: '示例', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                        { text: '语义', textStyle: { bold: true, color: '#FFFFFF' }, cellStyle: { background: { color: '#1E4FA8' } } },
+                    ],
+                    ['int / float', '42 / 3.14', '任意精度整数；除法总是 float'],
+                    ['str', '"abc"', '不可变，支持插值与切片'],
+                    ['bool / nil', 'true / nil', 'nil 只与 nil 相等'],
+                    ['arr', '[1, 2, 3]', '可变，引用语义'],
+                    ['结构体', 'Point  x: 1, y: 2', '字段固定，引用语义'],
+                    ['fn / range', 'fib / 0..=9', '函数是一等值；区间可迭代'],
+                ]}
+            />
+        </Box>
+        <Box style={{ width: 544, flexDirection: 'column', gap: 10 }}>
+            <Box style={{ padding: 14, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>值传递与引用传递</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.6 }}>
+                    数字、字符串、布尔按值传递；数组与结构体按引用传递，需要副本时用 copy()。
+                </Text>
+            </Box>
+            <Box style={{ padding: 14, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>真值与相等</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.6 }}>
+                    false、nil、0、空串、空数组为假；数组与结构体按结构深度比较，1 == 1.0 为真。
+                </Text>
+            </Box>
+            <Box style={{ padding: 14, background: '#F7F9FC', border: '1px solid #D6DCE5', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>作用域与提升</Text>
+                <Text style={{ fontSize: 14, color: '#4A5568', lineHeight: 1.6 }}>
+                    块级作用域；顶层函数与结构体声明提升，允许先调用后定义；内层 let 遮蔽外层。
+                </Text>
+            </Box>
+            <Box style={{ padding: 14, background: '#E8EFF8', borderRadius: 10, flexDirection: 'column', gap: 6 }}>
+                <Text style={{ fontSize: 18, fontWeight: 'bold', color: '#0E3F8C' }}>类型标注是"运行期契约"</Text>
+                <Text style={{ fontSize: 14, color: '#0E3F8C', lineHeight: 1.6 }}>
+                    函数可写 a: int、-&gt; str，调用时校验；不做隐式转换，字符串拼数字必须 str()。
+                </Text>
+            </Box>
+        </Box>
+    </Box>
+    <Box style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+        <Text style={{ fontSize: 13, color: '#6B7789' }}>JZY 语言设计与实现 · 金子一</Text>
+        <Text style={{ fontSize: 13, color: '#1E4FA8', fontWeight: 'bold' }}>06 / 15</Text>
+    </Box>
+</Slide>
