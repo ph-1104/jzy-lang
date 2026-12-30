@@ -24,7 +24,7 @@ USAGE = f"""JZY 语言解释器 v{VERSION}
 
 
 def _prepare_io():
-    for stream in (sys.stdout, sys.stderr):
+    for stream in (sys.stdin, sys.stdout, sys.stderr):
         try:
             stream.reconfigure(encoding="utf-8")
         except Exception:
